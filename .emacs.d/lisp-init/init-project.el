@@ -2,10 +2,24 @@
 ;;; Commentary:
 ;;; Code:
 
-(defun my/add-project-tasks-to-agenda ()
-  (let ((tasks-file (concat (projectile-project-root) "tasks.org")))
-    (when (file-exists-p tasks-file)
-      (add-to-list 'org-agenda-files tasks-file))))
+(defun my/capture-to-project ()
+  "Capture a task to the current projectile project's tasks.org."
+  (interactive)
+  (let* ((root (or (projectile-project-root)
+                   (progn (call-interactively #'projectile-switch-project)
+                          (projectile-project-root)))))
+    (dlet ((org-capture-templates
+            `(("t" "Task" entry
+               (file ,(concat root "tasks.org"))
+               "* TODO %?\n"))))
+      (org-capture nil "t"))))
+(defun my/agenda-for-project ()
+  "Show org agenda for the current projectile project's tasks.org."
+  (interactive)
+  (let* ((root (or (projectile-project-root)
+                   (progn (projectile-switch-project) (projectile-project-root)))))
+    (dlet ((org-agenda-files (list (concat root "tasks.org"))))
+      (org-agenda nil "a"))))
 
 (use-package projectile
   :diminish projectile-mode
@@ -15,7 +29,8 @@
     (setq projectile-project-search-path '("~/projects")))
   :config
   (projectile-mode +1)
-  (add-hook 'projectile-after-switch-project-hook #'my/set-agenda-to-project)
+  (define-key projectile-command-map (kbd "a") #'my/agenda-for-project)
+  (define-key projectile-command-map (kbd "t") #'my/capture-to-project)
 
   :bind-keymap
   ("C-c p" . projectile-command-map)
