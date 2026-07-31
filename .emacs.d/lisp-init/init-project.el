@@ -25,8 +25,7 @@
   :diminish projectile-mode
   :demand
   :init
-  (when (file-directory-p "~/projects")
-    (setq projectile-project-search-path '("~/projects")))
+  (setq projectile-project-search-path '("~/projects/"))
   :config
   (projectile-mode +1)
   (define-key projectile-command-map (kbd "a") #'my/agenda-for-project)
