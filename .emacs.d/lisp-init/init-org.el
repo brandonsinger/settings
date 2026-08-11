@@ -6,7 +6,6 @@
 
 (use-package org
   :ensure nil
-  ;; :delight
   :mode ("\\.org\\'" . org-mode)
   :bind
   ("C-c c" . org-capture)

@@ -226,8 +226,9 @@
   :diminish
   :config
 
-  (setq super-save-auto-save-when-idle t)
-  (setq auto-save-default nil)
+  (setopt super-save-auto-save-when-idle t)
+  (setopt super-save-idle-duration (* 60 15))
+  (setopt auto-save-default nil)
   (add-to-list 'super-save-triggers 'switch-window)
   (super-save-mode +1))
 

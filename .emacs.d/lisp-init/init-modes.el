@@ -25,11 +25,12 @@
         )
       )
 
+(setq compilation-always-kill t)
 (use-package rust-mode
   :init
   (setq rust-mode-treesitter-derive t))
 (use-package rustic
-  :after (rust-mode,tree-sitter)
+  :after (rust-mode)
   :diminish
   :mode ("\\.rs\\'" . rustic-mode)
   :config

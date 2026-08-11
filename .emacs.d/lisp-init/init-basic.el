@@ -68,12 +68,16 @@
 
 (setopt scroll-step 1)
 (setopt scroll-margin 5)
+(setopt pixel-scroll-precision-mode t)
 
 (setopt truncate-lines t)
+(setopt global-visual-line-mode t)
+(setopt global-visual-wrap-prefix-mode t)
 
 (setopt vc-follow-symlinks t)
 
 (setopt delete-by-moving-to-trash t)
+(setopt dired-recursive-deletes 'always)
 
 ;; From https://protesilaos.com/codelog/2024-11-28-basic-emacs-configuration/
 (defun prot/keyboard-quit-dwim ()
@@ -187,6 +191,9 @@
           #'executable-make-buffer-file-executable-if-script-p)
 
 (setq help-window-select t)
+(setq help-window-keep-selected t)
+
+(setq confirm-kill-processes nil)
 
 (use-package uniquify
   :ensure nil

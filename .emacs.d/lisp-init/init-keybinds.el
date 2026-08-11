@@ -2,6 +2,9 @@
 ;;; Commentary:
 ;;; Code:
 
+(global-unset-key (kbd "C-x C-c"))
+(global-unset-key (kbd "C-z"))
+
 (bind-key "C-<backspace>" (lambda ()
                             (interactive)
                             (kill-line 0)
@@ -22,7 +25,6 @@
   :config
   (selected-global-mode 1))
 
-;; TODO: something(s) for changing current tab
 
 (provide 'init-keybinds)
 ;;; init-keybinds.el ends here

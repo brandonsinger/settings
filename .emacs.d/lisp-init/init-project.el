@@ -30,6 +30,8 @@
   (projectile-mode +1)
   (define-key projectile-command-map (kbd "a") #'my/agenda-for-project)
   (define-key projectile-command-map (kbd "t") #'my/capture-to-project)
+  :custom
+  (projectile-auto-cleanup-known-projects t)
 
   :bind-keymap
   ("C-c p" . projectile-command-map)

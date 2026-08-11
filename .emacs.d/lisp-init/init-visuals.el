@@ -187,5 +187,13 @@ Otherwise, set it to hbar."
   
   )
 
+(use-package shr-tag-pre-highlight
+  :ensure t
+  :after shr
+  :config
+  (add-to-list 'shr-external-rendering-functions
+               '(pre . shr-tag-pre-highlight)))
+
+
 (provide 'init-visuals)
 ;;; init-visuals.el ends here

@@ -6,6 +6,7 @@
 (my-need-linux-package "tree-sitter-python")
 (my-need-linux-package "tree-sitter-markdown")
 (my-need-linux-package "tree-sitter-javascript")
+(my-need-linux-package "tree-sitter-html")
 
 (use-package treesit-auto
   :hook (elpaca-after-init . global-treesit-auto-mode)
