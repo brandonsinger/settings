@@ -71,8 +71,12 @@
 (setopt pixel-scroll-precision-mode t)
 
 (setopt truncate-lines t)
-(setopt global-visual-line-mode t)
+;;(setopt global-visual-line-mode t)
 (setopt global-visual-wrap-prefix-mode t)
+(add-hook 'prog-mode-hook
+          (lambda ()
+            (visual-line-mode 1)
+            (setq truncate-lines nil)))
 
 (setopt vc-follow-symlinks t)
 
