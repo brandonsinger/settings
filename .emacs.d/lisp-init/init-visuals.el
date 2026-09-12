@@ -122,6 +122,7 @@ Otherwise, set it to hbar."
               #'hl-todo-search-and-highlight t)))
 
 (use-package dimmer
+  :disabled ;; not working with emacs 31.1 yet
   :config
   (dimmer-configure-hydra)
   (dimmer-configure-magit)
@@ -130,6 +131,7 @@ Otherwise, set it to hbar."
   (dimmer-mode t))
 
 (use-package svg-margin
+  :after nerd-icons
   :ensure (:host github :repo "chiply/svg-margin")
   :config
   (setq svg-margin-disable-fringe 'left)
@@ -139,33 +141,35 @@ Otherwise, set it to hbar."
   ;;                                 (list (list :line 10 :shape 'bar :color "#8fb39a" :help "added")))
   ;;                               :side 'left :priority 9)
 
-  (svg-margin-register-provider 'flycheck
-                                (lambda (buffer)
-                                  (with-current-buffer buffer
-                                    (when (bound-and-true-p flycheck-mode)
-                                      (cl-loop for err in flycheck-current-errors
-                                               collect (list :line (flycheck-error-line err)
-                                                             :text (nerd-icons-codicon "nf-cod-bug") :font "Symbols Nerd Font Mono"
-                                                             :scale .7
-                                                             :side 'left
-                                                             :color (pcase (flycheck-error-level err)
-                                                                      ('error "#cc3333")
-                                                                      ('warning "#cc9933")
-                                                                      (_ "#3333cc"))
-                                                             :help (flycheck-error-message err))))))
-                                :side 'left)
+  (svg-margin-register-provider
+   'flycheck
+   (lambda (buffer)
+     (with-current-buffer buffer
+       (when (bound-and-true-p flycheck-mode)
+         (cl-loop for err in flycheck-current-errors
+                  collect (list :line (flycheck-error-line err)
+                                :text (nerd-icons-codicon "nf-cod-bug") :font "Symbols Nerd Font Mono"
+                                :scale .7
+                                :side 'left
+                                :color (pcase (flycheck-error-level err)
+                                         ('error "#cc3333")
+                                         ('warning "#cc9933")
+                                         (_ "#3333cc"))
+                                :help (flycheck-error-message err))))))
+   :side 'left)
 
-  (svg-margin-register-provider 'jinx
-                                (lambda (buffer)
-                                  (with-current-buffer buffer
-                                    (when (bound-and-true-p jinx-mode)
-                                      (cl-loop for ov in (jinx--get-overlays (point-min) (point-max))
-                                               collect (list :line (line-number-at-pos (overlay-start ov))
-                                                             :shape 'circle
-                                                             :side 'left
-                                                             :color "#cc9933"
-                                                             :help "Spelling error")))))
-                                :side 'left)
+  (svg-margin-register-provider
+   'jinx
+   (lambda (buffer)
+     (with-current-buffer buffer
+       (when (bound-and-true-p jinx-mode)
+         (cl-loop for ov in (jinx--get-overlays (point-min) (point-max))
+                  collect (list :line (line-number-at-pos (overlay-start ov))
+                                :shape 'circle
+                                :side 'left
+                                :color "#cc9933"
+                                :help "Spelling error")))))
+   :side 'left)
 
   ;; (svg-margin-register-provider 'todo
   ;;                               (lambda (_buffer)
