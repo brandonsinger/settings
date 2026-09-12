@@ -16,7 +16,11 @@
 
 ;; Ensure JIT compilation is enabled for improved performance by
 ;; native-compiling loaded .elc files asynchronously
-(setq native-comp-jit-compilation t)
+(when (featurep 'native-compile)
+  (setq native-comp-jit-compilation t)
+  ;; Silence compiler warnings as they can be pretty disruptive
+  (setopt native-comp-async-report-warnings-errors nil)
+  )
 
 (setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 0.5)

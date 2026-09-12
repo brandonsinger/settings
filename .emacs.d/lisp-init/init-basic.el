@@ -5,6 +5,8 @@
 ;; TODO: the following could use some better organization
 
 
+(setq shell-file-name "/bin/bash")
+
 (show-paren-mode 1)
 
 (setq-default indent-tabs-mode nil)
@@ -26,16 +28,6 @@
 (setopt read-extended-command-predicate #'command-completion-default-include-p)
 
 (setopt load-prefer-newer t)
-
-(when (featurep 'native-compile)
-  ;; Silence compiler warnings as they can be pretty disruptive
-  (setopt native-comp-async-report-warnings-errors nil)
-  ;; Set the right directory to store the native comp cache
-  (add-to-list 'native-comp-eln-load-path (expand-file-name "eln-cache/" user-emacs-directory))
-  ;; Ensure JIT compilation is enabled for improved performance by
-  ;; native-compiling loaded .elc files asynchronously
-  (setq native-comp-jit-compilation t)
-  )
 
 
 (customize-set-variable 'kill-do-not-save-duplicates t)
@@ -129,13 +121,6 @@
           (read-only-mode 1)
           (message "Buffer seems to be generated. Set to read-only mode.")))))
   (add-hook 'find-file-hook 'meain/set-read-only-if-do-not-edit))
-
-(use-package hideshow
-  :diminish hs-minor-mode
-  :hook ((prog-mode . hs-minor-mode))
-  :bind
-  ("C-<return>" . toggle-fold)
-  ("C-M-<return>" . hs-global-cycle))
 
 (defun hs-cycle (&optional level)
   (interactive "p")

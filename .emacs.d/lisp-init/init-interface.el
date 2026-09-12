@@ -85,10 +85,6 @@
   (corfu-min-width 20)
   (corfu-popupinfo-delay '(2 . .5)))
 
-(use-package corfu-terminal
-  :config
-  (unless (display-graphic-p)
-    (corfu-terminal-mode +1)))
 
 (use-package savehist
   :ensure nil
