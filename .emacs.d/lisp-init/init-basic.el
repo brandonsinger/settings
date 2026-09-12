@@ -62,6 +62,9 @@
 (setopt scroll-margin 5)
 (setopt pixel-scroll-precision-mode t)
 
+(setopt hscroll-margin 5
+        hscroll-step 1)
+
 (setopt truncate-lines t)
 ;;(setopt global-visual-line-mode t)
 (setopt global-visual-wrap-prefix-mode t)
