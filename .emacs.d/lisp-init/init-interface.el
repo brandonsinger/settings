@@ -20,7 +20,8 @@
   :custom
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
-  (completion-category-overrides '((file (styles basic partial-completion)))))
+  (completion-category-overrides '((file (styles basic partial-completion))))
+  (completion-pcm-leading-wildcard t))
 
 (use-package dl-completion
   :ensure (:host codeberg :repo "Hyudoro/dl-completion")

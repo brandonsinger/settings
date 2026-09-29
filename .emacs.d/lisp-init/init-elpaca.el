@@ -2,7 +2,7 @@
 ;;; Commentary:
 ;;; Code:
 
-(setq elpaca-queue-limit 4)
+(setq elpaca-queue-limit 10)
 (defvar elpaca-installer-version 0.12)
 (defvar elpaca-directory (expand-file-name "elpaca/" user-emacs-directory))
 ;; (defvar elpaca-builds-directory 

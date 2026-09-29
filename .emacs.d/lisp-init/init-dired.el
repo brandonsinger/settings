@@ -30,5 +30,30 @@
       (make-directory parent-directory t))))
 (add-to-list 'find-file-not-found-functions #'my-create-non-existent-directory)
 
+
+;; Grabbed from https://emacs.dyerdwelling.family/emacs/20260721093224-emacs--borrowing-from-jasspa-microemacs-dired-sort-keybindings/
+;; TODO: tweak this a bit, probably change key bindings?
+(defun my/dired-sort-by-size ()
+  "Sort Dired buffer by file size."
+  (interactive)
+  (dired-sort-other "-alGghS"))
+(defun my/dired-sort-by-date ()
+  "Sort Dired buffer by last modification date."
+  (interactive)
+  (dired-sort-other "-alGght"))
+(defun my/dired-sort-by-name ()
+  "Sort Dired buffer alphabetically by name."
+  (interactive)
+  (dired-sort-other "-alGgh"))
+(defun my/dired-sort-by-extension ()
+  "Sort Dired buffer by file extension."
+  (interactive)
+  (dired-sort-other "-alGghX"))
+(with-eval-after-load 'dired
+  (define-key dired-mode-map (kbd "3") #'my/dired-sort-by-size)
+  (define-key dired-mode-map (kbd "4") #'my/dired-sort-by-date)
+  (define-key dired-mode-map (kbd "5") #'my/dired-sort-by-name)
+  (define-key dired-mode-map (kbd "6") #'my/dired-sort-by-extension))
+
 (provide 'init-dired)
 ;;; init-dired.el ends here

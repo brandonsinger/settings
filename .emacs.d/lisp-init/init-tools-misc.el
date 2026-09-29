@@ -62,6 +62,20 @@
   :custom
   (eww-auto-rename-buffer "title"))
 
+(use-package termweb
+  :doc
+  "Makes some sites easier to ready/use in eww"
+  :vc (:url "https://git.andros.dev/andros/termweb.el")
+  :config
+  (termweb-eww-enable))
+
+(use-package textui
+  :vc (:url "https://github.com/yibie/textui"))
+(use-package epub-reader
+  :after textui
+  :vc (:url "https://github.com/yibie/epub-reader")
+  :commands (epub-reader-open))
+
 
 ;;; Need package 'enchant' and ('nuspell' or 'hunspell' or 'aspell')
 (my-need-linux-package "enchant")

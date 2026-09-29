@@ -11,6 +11,10 @@
 (tool-bar-mode -1)
 (scroll-bar-mode -1)
 
+(setq gnutls-verify-error t)
+(setq tls-checktrust t)
+(setq gnutls-min-prime-bits 3072)
+
 ;; Ensure Emacs loads the most recent byte-compiled files.
 (setq load-prefer-newer t)
 
