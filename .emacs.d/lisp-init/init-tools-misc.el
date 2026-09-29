@@ -60,7 +60,7 @@
   :bind
   ("C-c w" . eww)
   :custom
-  (eww-auto-rename-buffer "title"))
+  (eww-auto-rename-buffer 'title))
 
 (use-package termweb
   :doc
