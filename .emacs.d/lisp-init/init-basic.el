@@ -107,6 +107,7 @@
 (define-key global-map (kbd "<escape>") 'prot/keyboard-escape-quit)
 
 (save-place-mode 1)
+(setopt save-place-autosave-interval 300)
 (setopt save-place-forget-unreadable-files nil)
 
 (use-package emacs

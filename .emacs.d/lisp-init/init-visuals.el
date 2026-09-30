@@ -191,6 +191,7 @@ Otherwise, set it to hbar."
   
   )
 
+(setopt shr-sliced-image-height .4)
 (use-package shr-tag-pre-highlight
   :ensure t
   :after shr

@@ -122,6 +122,9 @@
   (setq denote-journal-keyword "journal")
   (setq denote-journal-title-format 'day-date-month-year))
 
+;; https://github.com/mplscorwin/card-games.el
+(use-package card-games
+  :defer t)
 
 (setq echo-install-lsp-servers-list `(html-ls js-ls json-ls css-ls python-ls rs-ls))
 

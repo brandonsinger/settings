@@ -10,6 +10,33 @@
 
 (require 'em-tramp) ; to load eshell’s sudo
 
+;; TODO: might want to fully switch to using ghostel for all term?
+(use-package ghostel
+  :bind
+  ("C-`" . my/toggle-ghostel-panel)
+  :init
+  (defun my/toggle-ghostel-panel ()
+    "Toggle a ghostel terminal in a side window along the bottom of the frame."
+    (interactive)
+    (if-let* ((win (seq-find
+                    (lambda (w)
+                      (and (eq (window-parameter w 'window-side) 'bottom)
+                           (with-current-buffer (window-buffer w)
+                             (derived-mode-p 'ghostel-mode))))
+                    (window-list))))
+        (delete-window win)
+      (let ((display-buffer-overriding-action
+             '((display-buffer-in-side-window)
+               (side . bottom)
+               (slot . 0)
+               (window-height . 0.33)
+               (dedicated . t)
+               (preserve-size . (nil . t)))))
+        (ghostel-project)))))
+
+
+
+
 (use-package eat
   :init
   (add-hook 'eshell-load-hook #'eat-eshell-mode)
