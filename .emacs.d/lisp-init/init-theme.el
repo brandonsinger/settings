@@ -3,6 +3,7 @@
 ;;; Code:
 
 (use-package ef-themes
+  :disabled
   :demand t
   :init
   (defvar my/dark-theme  'ef-bio)
@@ -27,6 +28,18 @@
   (modus-themes-variable-pitch-ui t)
   :bind
   ("<f5>" . ef-themes-toggle))
+
+(use-package au-themes
+  :ensure (:host github :repo "szymonwilczek/au-themes")
+  :demand t
+  :init
+  (defvar my/dark-theme  'au-whispergrove-night)
+  (defvar my/light-theme 'au-whispergrove-morning)
+  (setq modus-themes-to-toggle (list my/dark-theme my/light-theme))
+  :config
+  (load-theme my/dark-theme t)
+  :bind
+  ("<f5>" . modus-themes-toggle))
 
 (provide 'init-theme)
 ;;; init-theme.el ends here
