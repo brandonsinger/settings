@@ -44,7 +44,7 @@
 (customize-set-variable 'scroll-conservatively 101)
 (customize-set-variable 'scroll-preserve-screen-position t)
 
-(setopt enable-recursive-minibuffers t)
+(setopt enable-recursive-minibuffers nil)
 (setopt completion-auto-help 'always)
 (setopt completions-max-height 20)
 (setopt completions-format 'one-column)
@@ -60,7 +60,7 @@
 
 (setopt scroll-step 1)
 (setopt scroll-margin 5)
-(setopt pixel-scroll-precision-mode t)
+(setopt pixel-scroll-precision-mode nil)
 
 (setopt hscroll-margin 5
         hscroll-step 1)

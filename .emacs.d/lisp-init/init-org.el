@@ -20,6 +20,7 @@
   (org-log-into-drawer t)
   (org-ellipsis " ▾")
   (org-startup-indented t)
+  (org-log-done 'time)
 
   (org-todo-keywords
    '((sequence "TODO" "IN-PROGRESS" "BLOCKED" "|" "DONE")))

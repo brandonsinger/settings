@@ -29,7 +29,7 @@
              '((display-buffer-in-side-window)
                (side . bottom)
                (slot . 0)
-               (window-height . 0.33)
+               (window-height . 0.25)
                (dedicated . t)
                (preserve-size . (nil . t)))))
         (ghostel-project)))))
