@@ -55,7 +55,8 @@
 
 (add-to-list 'load-path (expand-file-name "lisp-init" user-emacs-directory))
 
-(defvar my-needed-linux-packages '())
+(defvar my-needed-linux-packages '()
+  "List of arch packages that are needed.")
 (defun my-need-linux-package (package-name)
   "Add PACKAGE-NAME to the list `my-needed-linux-packages`."
   (setq my-needed-linux-packages
@@ -68,6 +69,7 @@
 ;; these can be in any order
 (let ((debug-on-error nil))
   (with-demoted-errors "Error: %S" (require 'init-ai))
+  (with-demoted-errors "Error: %S" (require 'init-auth))
   (with-demoted-errors "Error: %S" (require 'init-dashboard))
   (with-demoted-errors "Error: %S" (require 'init-dired))
   (with-demoted-errors "Error: %S" (require 'init-email))
