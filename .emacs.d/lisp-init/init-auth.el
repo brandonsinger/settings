@@ -19,8 +19,14 @@
   :demand t
   :custom
   (age-program "rage")
-  (age-default-identity (directory-files "~/.ssh/private/" t "[^.]"))
-  (age-default-recipient (directory-files "~/.ssh/public/" t "[^.]"))
+
+  (age-default-identity
+   (when (file-directory-p "~/.ssh/private/")
+     (directory-files "~/.ssh/private/" t directory-files-no-dot-files-regexp)))
+  (age-default-recipient
+   (when (file-directory-p "~/.ssh/public/")
+     (directory-files "~/.ssh/public/" t directory-files-no-dot-files-regexp)))
+
   :config
   (setenv "PINENTRY_PROGRAM" "pinentry-emacs")
   (age-file-enable))
